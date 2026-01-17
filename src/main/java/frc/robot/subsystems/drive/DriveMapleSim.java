@@ -18,7 +18,7 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.system.plant.DCMotor;
 import frc.robot.Constants;
 import frc.robot.Robot;
-import frc.robot.generated.TunerConstants;
+import frc.robot.generated.TunerConstantsOld;
 
 /** This is a seperate class because MapleSim may not fully support the Rebuilt game on release */
 public class DriveMapleSim extends Drive {
@@ -36,7 +36,7 @@ public class DriveMapleSim extends Drive {
         }
         simulation = new SelfControlledSwerveDriveSimulation(
             new SwerveDriveSimulation(
-                new DriveTrainSimulationConfig(Pounds.of(115), Inches.of(32), Inches.of(32), Meters.of(TunerConstants.FrontLeft.LocationX).times(2.0), Meters.of(TunerConstants.FrontLeft.LocationY).times(2.0), COTS.ofPigeon2(), COTS.ofSwerveX2S(DCMotor.getKrakenX60(1), DCMotor.getKrakenX44(1), COTS.WHEELS.DEFAULT_NEOPRENE_TREAD.cof, 2, 18)), 
+                new DriveTrainSimulationConfig(Pounds.of(115), Inches.of(32), Inches.of(32), Meters.of(TunerConstantsOld.FrontLeft.LocationX).times(2.0), Meters.of(TunerConstantsOld.FrontLeft.LocationY).times(2.0), COTS.ofPigeon2(), COTS.ofSwerveX2S(DCMotor.getKrakenX60(1), DCMotor.getKrakenX44(1), COTS.WHEELS.DEFAULT_NEOPRENE_TREAD.cof, 2, 18)), 
                 Constants.initialPose));
         SimulatedArena.getInstance().addDriveTrainSimulation(simulation.getDriveTrainSimulation());
     }
