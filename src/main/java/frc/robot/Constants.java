@@ -30,6 +30,7 @@ public final class Constants {
   public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
   public static final boolean useEstimated = false;
+  public static final boolean LogToUSb = false;
   public static final Pose2d initialPose = new Pose2d(1.5, 1.5, Rotation2d.kZero);
 
   public static enum Mode {
