@@ -31,6 +31,13 @@ import frc.robot.subsystems.drive.GyroIOPigeon2;
 import frc.robot.subsystems.drive.ModuleIO;
 import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOTalonFX;
+import frc.robot.subsystems.indexer.Indexer;
+import frc.robot.subsystems.indexer.IndexerIO;
+import frc.robot.subsystems.indexer.IndexerIOSpark;
+import frc.robot.subsystems.shooter.Shooter;
+import frc.robot.subsystems.shooter.ShooterIO;
+import frc.robot.subsystems.shooter.ShooterIOSim;
+import frc.robot.subsystems.shooter.ShooterSparkMax;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
@@ -50,6 +57,8 @@ public class RobotContainer {
   // Subsystems
   private final Drive drive;
   private final Vision vision;
+  private final Shooter shooter;
+  private final Indexer indexer;
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
@@ -76,6 +85,8 @@ public class RobotContainer {
             new VisionIOPhotonVision("left", VisionConstants.PhysicalConstants.cameraTransforms[0]),
             new VisionIOPhotonVision("right", VisionConstants.PhysicalConstants.cameraTransforms[1]));
         
+        shooter = new Shooter(new ShooterSparkMax());
+        indexer = new Indexer(new IndexerIOSpark());
         break;
 
       case SIM:
@@ -93,6 +104,9 @@ public class RobotContainer {
             drive::getPose, 
             new VisionIOSim("left", VisionConstants.PhysicalConstants.cameraTransforms[0]),
             new VisionIOSim("right", VisionConstants.PhysicalConstants.cameraTransforms[1]));
+
+        shooter = new Shooter(new ShooterIOSim());
+        indexer = new Indexer(new IndexerIO() {});
         break;
 
       default:
@@ -110,6 +124,15 @@ public class RobotContainer {
             drive::getPose, 
             new VisionIO() {},
             new VisionIO() {});
+        
+        shooter = new Shooter(new ShooterIO() {
+
+            @Override
+            public void setRollerSpeed(double speed) {
+                // TODO Auto-generated method stub
+                
+            }});
+        indexer = new Indexer(new IndexerIO() {});
         break;
     }
 
@@ -176,6 +199,10 @@ public class RobotContainer {
                             new Pose2d(drive.getPose().getTranslation(), new Rotation2d())),
                     drive)
                 .ignoringDisable(true));
+
+
+    controller.rightTrigger().whileTrue(shooter.setSpeed(1.0));
+    controller.rightBumper().whileTrue(indexer.setVolts(12));
   }
 
   public void periodic() {

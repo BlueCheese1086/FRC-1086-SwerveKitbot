@@ -11,13 +11,11 @@ public class Shooter extends SubsystemBase {
   private ShooterIO shooter; 
 
   /** Creates a new Shooter. */
-  public Shooter() {
-    shooter = new ShooterSparkMax(); 
+  public Shooter(ShooterIO io) {
+    shooter = io; 
   }
 
-  public Command setVolt(double volts) {
-    return this.run(() -> shooter.setRollerVolts(volts)); 
+  public Command setSpeed(double speed) {
+    return this.run(() -> shooter.setRollerSpeed(speed)).finallyDo(() -> {shooter.setRollerSpeed(0.0);}); 
   }
-
-
 }

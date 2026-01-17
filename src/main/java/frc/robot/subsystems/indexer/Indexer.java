@@ -4,11 +4,19 @@
 
 package frc.robot.subsystems.indexer;
 
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Indexer extends SubsystemBase {
+  private final IndexerIO io;
   /** Creates a new Indexer. */
-  public Indexer() {}
+  public Indexer(IndexerIO io) {
+    this.io = io;
+  }
+
+  public Command setVolts(double volts) {
+    return this.run(() -> {io.setVolts(volts);}).finallyDo(() -> {io.setVolts(0.0);});
+  }
 
   @Override
   public void periodic() {

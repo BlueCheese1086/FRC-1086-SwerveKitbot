@@ -11,7 +11,9 @@ import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkMaxConfig;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
+import frc.robot.RobotMap;
 
 /** Add your docs here. */
 public class ShooterSparkMax implements ShooterIO {
@@ -19,7 +21,7 @@ public class ShooterSparkMax implements ShooterIO {
     private SparkMax roller; 
 
     public ShooterSparkMax() {
-        roller = new SparkMax(ShooterConstants.RollerID, MotorType.kBrushless);
+        roller = new SparkMax(RobotMap.Tower.shooter, MotorType.kBrushless);
 
         SparkMaxConfig rollerConfig = new SparkMaxConfig(); 
         rollerConfig.inverted(true);
@@ -28,8 +30,7 @@ public class ShooterSparkMax implements ShooterIO {
     }
 
     @Override
-    public void setRollerVolts(double speed){
-        roller.set(speed); 
-        
+    public void setRollerSpeed(double speed){
+        roller.set(MathUtil.clamp(speed, -1.0, 1.0));
     }
 }

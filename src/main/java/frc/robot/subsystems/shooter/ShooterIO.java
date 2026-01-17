@@ -6,5 +6,5 @@ package frc.robot.subsystems.shooter;
 
 /** Add your docs here. */
 public interface ShooterIO {
-    public void setRollerVolts(double speed); 
+    public void setRollerSpeed(double speed); 
 }
