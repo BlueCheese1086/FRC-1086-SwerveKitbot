@@ -72,9 +72,8 @@ public class RobotContainer {
 
         vision = new Vision(
             drive::addVisionMeasurement, 
-            drive::getPose, 
-            new VisionIOPhotonVision("left", VisionConstants.PhysicalConstants.cameraTransforms[0]),
-            new VisionIOPhotonVision("right", VisionConstants.PhysicalConstants.cameraTransforms[1]));
+            drive::getPose);
+        
         break;
 
       case SIM:
@@ -150,7 +149,7 @@ public class RobotContainer {
             drive,
             () -> -controller.getLeftY(),
             () -> -controller.getLeftX(),
-            () -> -controller.getRightX()));
+            () -> controller.getRightX()));
 
     // Lock to 0° when A button is held
     controller
@@ -187,7 +186,7 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    // return autoChooser.get();
-    return AutoRoutines.runPath("Cooked Testing Path");
+    return autoChooser.get();
+    // return AutoRoutines.runPath("Cooked Testing Path");
   }
 }
